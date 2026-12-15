@@ -28,7 +28,7 @@ class Tile:
         self.linked: str = ""
 
     def playerVisits(self, player: Player):
-        if Player not in self.playersVisited:
+        if player not in self.playersVisited:
             self.playersVisited.append(player)
 
     def place_in_board(self):
