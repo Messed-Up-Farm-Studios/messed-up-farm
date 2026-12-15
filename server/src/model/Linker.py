@@ -149,13 +149,7 @@ class Linker:
         return
 
 
-if __name__ == "__main__":
-    biome_board = Board(9, 21, 9, 21)
-    print(biome_board)
-    linky = Linker(biome_board)
-    print(linky.board)
-
-    # TODO:
+# TODO:
 # Arcade doesn't display your Board or Tile objects automatically. Your current setup already has the basic rendering pattern:
 # GameView owns SpriteLists and draws them in on_draw; MessedUpFarmApp adds a cow sprite and one dirt sprite.
 # Each board cell will need to be translated into a sprite, positioned on screen, and added to a list.
