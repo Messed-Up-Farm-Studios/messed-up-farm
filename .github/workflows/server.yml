@@ -6,10 +6,9 @@ on:
     paths:
       - "server/**"
       - ".github/workflows/server.yml"
+  # no paths filter on PRs: quality and tests are required checks, so they
+  # must run on every PR or PRs that don't touch server/ can never merge
   pull_request:
-    paths:
-      - "server/**"
-      - ".github/workflows/server.yml"
 
 permissions:
   contents: read
