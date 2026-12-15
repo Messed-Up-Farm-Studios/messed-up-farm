@@ -1,5 +1,6 @@
 from enum import Enum
 
+
 class Direction(Enum):
     N = "North"
     E = "East"
@@ -7,7 +8,7 @@ class Direction(Enum):
     W = "West"
 
     @staticmethod
-    def get_changes(dir: "Direction"):
+    def get_changes(dir: Direction):
         # returns changes to x and y for a given direction
         if dir == Direction.N:
             xchange = 0
@@ -23,9 +24,8 @@ class Direction(Enum):
             ychange = 0
         return xchange, ychange
 
-
     @staticmethod
-    def get_opposite(dir: "Direction"):
+    def get_opposite(dir: Direction):
         if dir == Direction.N:
             return Direction.S
         if dir == Direction.S:
@@ -35,7 +35,8 @@ class Direction(Enum):
         if dir == Direction.W:
             return Direction.E
 
+
 if __name__ == "__main__":
     d = Direction.N
     if d == Direction.N:
-        print('equal')
+        print("equal")

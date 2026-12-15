@@ -1,7 +1,8 @@
-from Biome import Biome
 import random as r
-from Direction import Direction
-from copy import deepcopy, copy
+from copy import copy, deepcopy
+
+from model.Biome import Biome
+from model.Direction import Direction
 
 # right now:
 # this makes a board, odd width and odd height
@@ -16,15 +17,18 @@ from copy import deepcopy, copy
 # we can randomly make one of the tiles in a room empty, so that there is just a thick wall where it was
 # call me to explain this better
 
+
 class Board:
-    def __init__(self, w_range_min: int, w_range_max: int, h_range_min: int, h_range_max: int):
-        biomes = ([Biome.T, Biome.G, Biome.O, Biome.D, Biome.S])
+    def __init__(
+        self, w_range_min: int, w_range_max: int, h_range_min: int, h_range_max: int
+    ):
+        biomes = [Biome.T, Biome.G, Biome.O, Biome.D, Biome.S]
         r.shuffle(biomes)
         biomes.remove(r.choice(biomes))
         self.biomes = biomes
 
         # this is how far in we want the fountain, should not be larger than midpoint of small side
-        f_tol = min([h_range_min//2, w_range_min//2]) 
+        f_tol = min([h_range_min // 2, w_range_min // 2])
 
         self.width = r.randint(w_range_min, w_range_max)
         self.height = r.randint(h_range_min, h_range_max)
@@ -33,7 +37,10 @@ class Board:
         self.array = [[None for x in range(self.width)] for y in range(self.height)]
 
         # x, y cord of where fountain will go
-        self.fountain_point = (r.randint(f_tol, self.width - f_tol), r.randint(f_tol, self.height - f_tol))
+        self.fountain_point = (
+            r.randint(f_tol, self.width - f_tol),
+            r.randint(f_tol, self.height - f_tol),
+        )
 
         # get on with it
         self.make_board()
@@ -49,7 +56,6 @@ class Board:
         self.install_fountain()
         self.add_walls()
 
-
     def add_walls(self):
         # north
         for x in range(self.width):
@@ -59,11 +65,10 @@ class Board:
             self.set(self.width - 1, y, Biome.W)
         # south
         for x in range(self.width):
-            self.set(x, self.height-1, Biome.W)
+            self.set(x, self.height - 1, Biome.W)
         # west
         for y in range(self.height):
             self.set(0, y, Biome.W)
-        
 
     def install_fountain(self):
         fpx, fpy = self.fountain_point
@@ -80,7 +85,6 @@ class Board:
         self.set(fpx + 1, fpy - 1, Biome.F)
         self.set(fpx + 1, fpy, Biome.F)
         self.set(fpx + 1, fpy + 1, Biome.F)
-        
 
     def make_biome(self, dir: Direction, biome: Biome):
         fpx, fpy = self.fountain_point
@@ -96,7 +100,6 @@ class Board:
         elif dir == Direction.W:
             bpx, bpy = fpx - 1, fpy + 0
             self.make_biome_line(Direction.N, Direction.W, biome, bpx, bpy)
-    
 
     def make_biome_line(self, pdir: Direction, sdir: Direction, biome: Biome, px, py):
         # find out changes that happen along pdir and sdir
@@ -113,22 +116,17 @@ class Board:
                 self.set(sx, sy, biome)
                 sy += sychange
                 sx += sxchange
-    
+
             px += pxchange
             py += pychange
 
-
     def in_bounds(self, x, y):
-        if 0 <= x <= self.width - 1 and 0 <= y <= self.height - 1:
-            return True
-        return False
-
+        return 0 <= x <= self.width - 1 and 0 <= y <= self.height - 1
 
     def set(self, x, y, val):
         if not self.in_bounds(x, y):
             raise IndexError
         self.array[y][x] = val
-
 
     def get(self, x, y):
         if not self.in_bounds(x, y):
@@ -136,7 +134,7 @@ class Board:
         return self.array[y][x]
 
     @staticmethod
-    def copy(board: "Board"):
+    def copy(board: Board):
         new_array = deepcopy(board.array)
         new = Board(10, 10, 10, 10)
         new.array = new_array
@@ -154,24 +152,22 @@ class Board:
             return False
         if other.fountain_point != self.fountain_point:
             return False
-        if other.biomes != self.biomes:
-            return False
-        return True
+        return other.biomes == self.biomes
 
     def __str__(self):
-        board_str = ''
+        board_str = ""
         for row in self.array:
-            row_str = ''
+            row_str = ""
             for item in row:
-                if item != None:
+                if item is not None:
                     if isinstance(item, Biome):
-                        row_str += f'{item.name}'
+                        row_str += f"{item.name}"
                     else:
-                        row_str += f'{item}'
+                        row_str += f"{item}"
                 else:
-                    row_str += '-'
+                    row_str += "-"
             board_str += row_str
-            board_str += '\n'
+            board_str += "\n"
         return board_str
 
 
@@ -184,5 +180,3 @@ if __name__ == "__main__":
     directions = [Direction.N, Direction.E, Direction.S, Direction.W]
     directions.remove(Direction.N)
     print(directions)
-
-

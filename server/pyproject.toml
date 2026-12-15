@@ -34,6 +34,7 @@ ignore = ["E501"] # Line too long
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101"] # Allow assert in tests
+"src/model/**" = ["S311"] # Game randomness, not cryptography
 
 [tool.ruff.lint.isort]
 combine-as-imports = true
