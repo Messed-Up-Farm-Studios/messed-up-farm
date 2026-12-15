@@ -27,12 +27,15 @@ class Tile:
         # we can determine which pixel representation to use
         self.linked: str = ''
 
+
     def playerVisits(self, player: Player):
         if Player not in self.playersVisited:
             self.playersVisited.append(player)
 
+
     def place_in_board(self):
         self.board.set(self.x, self.y, self)
+
 
     def link_tile(self, dir_to_other: Direction, tileToConnect: "Tile"):
         # literally link tile, in both directions
@@ -102,3 +105,6 @@ class Tile:
             case "E":
                 return "╶"
 
+
+    def get_tile_variants(self):
+        pass
