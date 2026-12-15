@@ -8,10 +8,10 @@ class ConnectionManager:
         self.games: dict[str, set[WebSocket]] = defaultdict(set)
         self.player_game: dict[WebSocket, str] = {}
 
-    async def connect(self, gameID: str, ws: WebSocket):
+    async def connect(self, gameId: str, ws: WebSocket):
         await ws.accept()
-        self.games[gameID].add(ws)
-        self.player_game[ws] = gameID
+        self.games[gameId].add(ws)
+        self.player_game[ws] = gameId
 
     def disconnect(self, ws: WebSocket):
         gameID = self.player_game.get(ws)
@@ -24,8 +24,8 @@ class ConnectionManager:
 
             del self.player_game[ws]
 
-    async def broadcast_all(self, gameID: str, message: dict) -> None:
-        for ws in self.games.get(gameID, []):
+    async def broadcast_all(self, gameId: str, message: dict) -> None:
+        for ws in self.games.get(gameId, []):
             await ws.send_json(message)
 
     async def broadcast_to_game(
