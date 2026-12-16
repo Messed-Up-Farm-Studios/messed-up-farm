@@ -4,7 +4,7 @@ SRC ?= src/server src/model
 PLAY = sh ../.githooks/play
 SOUND = $(PLAY) $(1) >/dev/null 2>&1 &
 
-.PHONY: check typecheck lint format fix server
+.PHONY: check typecheck lint format fix server coverage
 
 check: typecheck lint format
 	@$(call SOUND,success)
@@ -29,3 +29,7 @@ fix:
 server:
 	@$(call SOUND,build)
 	uv run python -m uvicorn server.main:app --reload
+
+coverage:
+	uv run pytest --cov --cov-report=term-missing --cov-report=html
+	cmd //c start "" "htmlcov\index.html"
