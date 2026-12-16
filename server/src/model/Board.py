@@ -169,14 +169,3 @@ class Board:
             board_str += row_str
             board_str += "\n"
         return board_str
-
-
-if __name__ == "__main__":
-    buddy_board = Board(9, 21, 9, 21)
-    print(buddy_board)
-    copy_board = Board.copy(buddy_board)
-    print(copy_board)
-    print(copy_board == buddy_board)
-    directions = [Direction.N, Direction.E, Direction.S, Direction.W]
-    directions.remove(Direction.N)
-    print(directions)

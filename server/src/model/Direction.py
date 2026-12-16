@@ -34,9 +34,3 @@ class Direction(Enum):
             return Direction.W
         if dir == Direction.W:
             return Direction.E
-
-
-if __name__ == "__main__":
-    d = Direction.N
-    if d == Direction.N:
-        print("equal")
