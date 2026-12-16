@@ -50,10 +50,11 @@ fi
 
 # Tests
 
-echo "Running Tests..."
+echo "Running Tests + Coverage..."
 enqueue_sound  "$BUILD_SOUND"
 
-uv run pytest
+# --cov fails the run if coverage is under fail_under in pyproject.toml
+uv run pytest --cov --cov-report=term-missing
 
 pytest_status=$?
 
@@ -61,7 +62,7 @@ pytest_status=$?
 if [ $pytest_status -eq 5 ]; then
     echo "No tests collected, skipping"
 elif [ $pytest_status -ne 0 ]; then
-    echo "Push blocked: Tests failed"
+    echo "Push blocked: Tests failed or coverage below the minimum"
     enqueue_sound  "$(pick_random_failure_sound)"
     exit 1
 fi
